@@ -1,21 +1,18 @@
 Summary: GNOME developer documentation
 Name: gnome-devel-docs
-Version: 3.8.1
-Release: 2%{?dist}
-License: GFDL
+Version: 3.14.4
+Release: 1%{?dist}
+# accessibility-devel-guide and optimization-guide are under the GFDL, other
+# documents are under CC-BY-SA.
+License: GFDL and CC-BY-SA
 Group: System Environment/Libraries
-URL: http://library.gnome.org
+URL: https://developer.gnome.org
 #VCS: git:git://git.gnome.org/gnome-devel-docs
-Source: http://download.gnome.org/sources/gnome-devel-docs/3.8/%{name}-%{version}.tar.xz
+Source: https://download.gnome.org/sources/gnome-devel-docs/3.14/%{name}-%{version}.tar.xz
 BuildArch: noarch
 BuildRequires: docbook-utils
 BuildRequires: gettext
 BuildRequires: itstool
-
-# Logomarks should be removed and replaced with text
-# https://bugzilla.redhat.com/show_bug.cgi?id=814220
-Patch0: gnome-devel-docs-3.7.90-logos-removal.patch
-BuildRequires: automake autoconf
 BuildRequires: yelp-tools
 
 %description
@@ -25,17 +22,8 @@ and the Platform Overview.
 
 %prep
 %setup -q
-%patch0 -p1 -b .logos-removal
-rm -f platform-demos/media/fedora.png
-rm -f platform-demos/media/opensuse.png
-rm -f platform-demos/media/ubuntu.png
 
 %build
-aclocal  || :
-autoheader  || :
-automake  || :
-autoconf  || :
-
 %configure
 make %{?_smp_mflags}
 
@@ -46,9 +34,13 @@ make install DESTDIR=$RPM_BUILD_ROOT
 
 
 %files -f %{name}.lang
-%doc README AUTHORS NEWS COPYING
+%doc README AUTHORS NEWS COPYING COPYING.GFDL
 
 %changelog
+* Sun Jan 25 2015 David King <amigadave@amigadave.com> - 3.14.4-1
+- Update to 3.14.4
+- Resolves: #1174427
+
 * Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.8.1-2
 - Mass rebuild 2013-12-27
 
