@@ -1,5 +1,5 @@
 Name: gnome-devel-docs
-Version: 3.22.1
+Version: 3.28.0
 Release: 1%{?dist}
 Summary: GNOME developer documentation
 
@@ -7,7 +7,7 @@ Summary: GNOME developer documentation
 # documents are under CC-BY-SA.
 License: GFDL and CC-BY-SA
 URL: https://developer.gnome.org
-Source0: https://download.gnome.org/sources/%{name}/3.22/%{name}-%{version}.tar.xz
+Source0: https://download.gnome.org/sources/%{name}/3.28/%{name}-%{version}.tar.xz
 
 BuildArch: noarch
 BuildRequires: docbook-utils
@@ -38,6 +38,10 @@ make %{?_smp_mflags}
 %license COPYING COPYING.GFDL
 
 %changelog
+* Mon Mar 12 2018 Kalev Lember <klember@redhat.com> - 3.28.0-1
+- Update to 3.28.0
+- Resolves: #1569728
+
 * Wed Mar 15 2017 Kalev Lember <klember@redhat.com> - 3.22.1-1
 - Update to 3.22.1
 - Resolves: #1386888
